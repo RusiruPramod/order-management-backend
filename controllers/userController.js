@@ -242,7 +242,7 @@ const getCouriers = async (req, res) => {
 export {
   getUsers,
   getUser,
-  createUseAr,
+  createUser,
   updateUser,
   deleteUser,
   getCouriers
