@@ -16,7 +16,6 @@ import { orderLimiter } from '../middleware/rateLimit.js';
 
 const router = express.Router();
 
-// Order validation
 const orderValidation = [
   body('product').isMongoId().withMessage('Valid product ID is required'),
   body('quantity').isInt({ min: 1 }).withMessage('Quantity must be at least 1'),
@@ -28,7 +27,6 @@ const orderValidation = [
   body('address.zipCode').notEmpty().withMessage('ZIP code is required')
 ];
 
-// Apply routes
 router.post('/', orderLimiter, protect, orderValidation, handleValidationErrors, createOrder);
 router.get('/', protect, authorize('admin'), getOrders);
 router.get('/my-orders', protect, getMyOrders);
@@ -36,3 +34,6 @@ router.get('/courier/my-orders', protect, authorize('courier'), getCourierOrders
 router.get('/:id', protect, getOrder);
 router.put('/:id/status', protect, authorize('admin'), updateOrderStatus);
 router.put('/:id/assign-courier', protect, authorize('admin'), assignCourier);
+router.put('/:id/delivery-status', protect, authorize('courier'), updateDeliveryStatus);
+
+export default router;

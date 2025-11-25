@@ -14,7 +14,6 @@ import { authLimiter } from '../middleware/rateLimit.js';
 
 const router = express.Router();
 
-// Validation rules
 const registerValidation = [
   body('fullName').notEmpty().withMessage('Full name is required'),
   body('email').isEmail().withMessage('Please include a valid email'),
